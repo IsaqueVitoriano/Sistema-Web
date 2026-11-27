@@ -415,6 +415,46 @@ a {
     font-size: 2.2rem;
   }
 
+  .resumo-metricas {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+    box-sizing: border-box;
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 0.25rem 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .cartao-metrica {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid #eef2f6;
+  }
+
+  .cartao-metrica:last-child {
+    border-bottom: none;
+  }
+
+  .cartao-metrica h3 {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+
+  .valor-metrica {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: bold;
+  }
+
   .destaques {
     justify-content: center;
     flex-wrap: wrap;
@@ -445,19 +485,35 @@ a {
   }
 
   .filtros-status {
-    overflow-x: auto;
-    padding-bottom: 0.5rem;
-    justify-content: flex-start;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    width: 100%;
+    box-sizing: border-box;
+    overflow-x: visible;
+    padding-bottom: 0;
+    padding-left: 0;
+    margin-bottom: 2rem;
   }
 
   .btn-filtro {
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
     white-space: nowrap;
   }
 
   .tabela-responsiva {
+    width: 100%;
+    box-sizing: border-box;
     background-color: transparent;
     box-shadow: none;
-    overflow-x: hidden;
+    overflow: visible;
+    padding: 0.25rem;
+  }
+
+  .tabela-dados {
+    min-width: 0 !important;
   }
 
   .tabela-dados,
@@ -465,7 +521,8 @@ a {
   .tabela-dados tr,
   .tabela-dados td {
     display: block;
-    width: 70%;
+    width: 100%;
+    box-sizing: border-box;
   }
 
   .tabela-dados thead {
