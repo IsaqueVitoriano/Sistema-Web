@@ -30,13 +30,7 @@
               <label for="qtd_garrafoes">Quantidade de garrafões</label>
               <div class="controle-quantidade">
                 <button type="button" class="btn-menos">-</button>
-                <input
-                  type="number"
-                  id="qtd_garrafoes"
-                  value="1"
-                  min="1"
-                  required
-                />
+                <span id="qtd_garrafoes">1</span>
                 <button type="button" class="btn-mais">+</button>
               </div>
             </div>
@@ -89,15 +83,15 @@
               <strong class="valor-total">R$ 6,50</strong>
             </div>
 
-            <a href="#modal-resumo" id="btn-abrir-modal" class="btn-primario">
+            <button type="submit" id="btn-abrir-modal" class="btn-primario">
               Confirmar pedido
-            </a>
+            </button>
           </form>
         </article>
       </section>
     </main>
 
-    <div id="modal-resumo" class="modal oculto">
+    <div id="modal-resumo" class="modal">
       <div class="modal-conteudo cartao-formulario">
         <h2>Revise seu pedido</h2>
         <div class="detalhes-resumo">
@@ -114,14 +108,18 @@
         </div>
 
         <div class="acoes-modal">
-          <a href="#" id="btn-voltar" class="btn-secundario">
+          <button type="button" id="btn-voltar" class="btn-secundario">
             Voltar e editar pedido
-          </a>
-          <a href="#" id="btn-finalizar" class="btn-primario">
+          </button>
+          <button type="button" id="btn-finalizar" class="btn-primario">
             Tudo certo, pedir!
-          </a>
+          </button>
         </div>
       </div>
     </div>
+
+    <div id="toast" class="toast">Pedido enviado com sucesso para o JP!</div>
+
+    <script src="pedido.js"></script>
   </body>
 </html>
