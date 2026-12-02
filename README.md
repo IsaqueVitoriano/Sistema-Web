@@ -1,51 +1,92 @@
-# JP Água & Gás - Sistema Web de Pedidos
+# JP Água & Gás — Sistema Web de Gestão de Pedidos
 
-Projeto de extensão desenvolvido para a disciplina de Desenvolvimento de Software para Web (2026.2) - Universidade Federal do Ceará (UFC) - Campus Quixadá.
+Projeto de extensão desenvolvido para a disciplina de **Desenvolvimento de Software para Web (2026.2)** — Universidade Federal do Ceará (UFC) — Campus Quixadá.
 
-## 1. Registro da Demanda e dos Beneficiários
+## 1. Descrição da solução
 
-* **Público beneficiado:** O beneficiário direto é o empreendedor autônomo João Paulo, que atua desde 2024 na entrega de água e gás na cidade de Quixadá. Ele trabalha sozinho, atendendo a cidade inteira todos os dias da semana (das 9h às 20h), prestando um serviço essencial de abastecimento básico para a comunidade local.
+O **JP Água & Gás** é uma aplicação web responsiva desenvolvida para substituir o controle manual em papel utilizado pelo João Paulo, microempreendedor autônomo de entregas de água e gás na cidade de Quixadá-CE.
 
-* **Interação realizada:** O diálogo com a comunidade foi realizado na data de 19/10/2026 por meio de um questionário digital de levantamento de requisitos enviado via WhatsApp. Durante a pesquisa, ele relatou que recebe pedidos pelo WhatsApp, telefone e presencialmente. A ideia de uma aplicação web foi bem recebida: ele afirmou que "ajudaria muito" ter os pedidos chegando de forma organizada e destacou que uma "tabela de controle ficaria top".
-  * **Evidências do contato:** https://drive.google.com/drive/folders/1sHrz9P3_7X2cx2phUkYQcbQjDirzX8-p?usp=sharing
+A solução divide-se em duas interfaces integradas via armazenamento local do navegador (`localStorage`):
+- **Visão do cliente (`realizarPedidos.html`):** Interface mobile-first que permite realizar pedidos rapidamente sem necessidade de login ou cadastro prévio, com cálculo automático de valores e revisão antes do envio.
+- **Visão do entregador (`painelGerencial.html`):** Painel administrativo para acompanhamento de entregas em tempo real, visualização de métricas diárias e atualização do status de cada pedido.
 
-* **Problema identificado:** Atualmente, a gestão de pedidos é feita de forma 100% manual em um "caderninho de papel". O principal problema identificado é a perda de informações: o entregador relatou que, com frequência, esquece de anotar no caderno os pedidos que chegam pelo WhatsApp enquanto está na rua e acaba "deixando o cliente na mão".
+---
 
-* **Escopo:** O objetivo desta primeira versão é desenvolver um sistema Web focado em eliminar a dependência do caderno de papel e centralizar os pedidos.
-  * **Funcionalidades essenciais:**
-    1. Uma interface mobile simples para o cliente realizar o pedido sem precisar de cadastro prévio;
-    2. Um painel (ou tabela de controle) responsivo para o entregador visualizar os pedidos pendentes com as informações exigidas por ele: nome, número de telefone, endereço e detalhes do pedido;
-    3. Indicação clara do método de pagamento escolhido.
-  * **Limitações:** Nesta primeira versão, o sistema não terá rotas automatizadas via GPS ou controle complexo de estoque, focando na resolução do problema de esquecimento de clientes.
+## 2. Funcionalidades implementadas
 
-## 2. Como executar e testar o protótipo
+### Tela de pedidos (cliente)
+- **Controle dinâmico de quantidade:** Botões de incremento (`+`) e decremento (`-`) com cálculo instantâneo do valor total do pedido (`R$ 6,50` por garrafão).
+- **Validação de formulário:** Verificação nativa de preenchimento obrigatório para nome, telefone, endereço e forma de pagamento (Pix, Dinheiro ou Cartão).
+- **Modal de revisão:** Exibição de um resumo completo antes da confirmação final, permitindo voltar para editar ou concluir o pedido.
+- **Feedback visual (Toast):** Notificação flutuante confirmando o envio do pedido e persistência automática no `localStorage`.
 
-Para garantir a coerência e a segurança da aplicação simulando um ambiente real, a equipe optou por separar a visão do cliente da visão administrativa do entregador em arquivos distintos. 
+### Painel de entregas (JP - Administrativo)
+- **Indicadores automáticos (Métricas):** Atualização dinâmica do total de pedidos do dia, pedidos pendentes, quantidade de garrafões a entregar e valor total faturado.
+- **Tabela construída via DOM:** Renderização dinâmica dos pedidos salvos no navegador utilizando manipulação de elementos (`createElement`, `textContent` e `replaceChildren`).
+- **Filtros por status:** Filtragem instantânea entre *Todos*, *Pendente*, *Em rota* e *Entregue*.
+- **Gestão de fluxo de entrega:** Avanço de status com um clique (`Pendente` -> `Em rota` -> `Entregue`), salvando o estado atualizado automaticamente.
 
-Para avaliar os fluxos, por favor, abra os arquivos no seu navegador conforme as instruções abaixo:
+---
 
-1. **Visão do cliente (acesso público:** Abra o arquivo `index.html`. Esta é a tela focada em conversão rápida onde a comunidade de Quixadá faz os pedidos.
-2. **Visão do entregador (acesso restrito):** Abra o arquivo `painel.html`. Esta é a tela exclusiva do João Paulo, apresentando as métricas e a tabela de controle.
+## 3. Estrutura do projeto
 
-## 3. Protótipo e telas
+```text
+Sistema-Web/
+├── docs/
+│   └── documentacao_projeto.md   # Diagnóstico comunitário, público, objetivos e proposta
+├── src/
+│   ├── assets/                   # Logotipos e ícones
+│   ├── pages/
+│   │   ├── realizarPedidos.html  # Interface pública para pedidos do cliente
+│   │   └── painelGerencial.html  # Painel administrativo do entregador
+│   ├── scripts/
+│   │   ├── pedido.js             # Lógica de cálculo, modal e envio de pedidos
+│   │   └── painel.js             # Leitura do localStorage, métricas, filtros e DOM
+│   └── styles/
+│       └── style.css             # Estilização global, layout responsivo e media queries
+├── .gitignore
+└── README.md
+```
 
-Abaixo estão as capturas de tela do protótipo finalizado, demonstrando a responsividade e a adaptação do layout para diferentes dispositivos:
+---
+
+## 4. Instruções de execução
+
+Como o sistema utiliza `localStorage` para compartilhar os pedidos entre a tela do cliente e o painel do entregador, ambas as páginas devem ser abertas no **mesmo navegador e na mesma origem** (ex.: utilizando a extensão **Live Server** no VS Code):
+
+1. Clone ou baixe este repositório em sua máquina.
+2. Abra a pasta do projeto no VS Code e inicie o **Live Server** (ou abra os arquivos pelo mesmo servidor local).
+3. **Para simular um cliente:** Acesse `src/pages/realizarPedidos.html`, escolha a quantidade de garrafões, preencha os dados de entrega, revise no modal e clique em **"Tudo certo, pedir!"**.
+4. **Para gerenciar as entregas:** Acesse `src/pages/painelGerencial.html` no mesmo navegador. O pedido recém-criado aparecerá na tabela com status **Pendente**, permitindo filtrá-lo e avançar seu status para **Em rota** e **Entregue**.
+
+---
+
+## 5. Tecnologias utilizadas
+
+- **HTML5 Semântico**
+- **CSS3** (Flexbox, CSS Grid, Variáveis CSS e Media Queries *mobile-first*)
+- **JavaScript (ES6+)** (Manipulação de DOM sem `innerHTML`, delegação de eventos e `localStorage`)
+
+---
+
+## 6. Telas
 
 ### Visão do cliente
-<img width="1366" height="690" alt="Tela de pedidos no PC" src="https://github.com/user-attachments/assets/3c1113f6-6fa7-4f27-a0ec-7c1d611534b9" />
-<img width="1366" height="690" alt="Tela de pedidos no PC" src="https://github.com/user-attachments/assets/9b8184d3-891e-48d0-b804-77d95ad14acf" />
-<img width="1366" height="690" alt="Tela de pedidos no mobile" src="https://github.com/user-attachments/assets/4aff216c-9dd7-4613-9697-bf05381e1ab5" />
-<img width="1366" height="690" alt="Tela de pedidos no mobile" src="https://github.com/user-attachments/assets/880b1526-8269-4ff7-bf19-4c26476c2753" />
-
+<img width="1363" height="650" alt="image" src="https://github.com/user-attachments/assets/4ce015ad-0915-4a7c-8eae-3115d64015cf" />
+<img width="1363" height="650" alt="image" src="https://github.com/user-attachments/assets/ebff7025-6ac2-4159-8fc0-f01464e97ed2" />
+<img width="1363" height="650" alt="image" src="https://github.com/user-attachments/assets/e3b8b33a-dd4a-4eda-ab3d-6277219ed3be" />
+<img width="1363" height="650" alt="image" src="https://github.com/user-attachments/assets/8a51b300-84cf-4069-8480-c8ca4ec17a70" />
 
 ### Visão do entregador
-<img width="1366" height="736" alt="Painel do JP no PC" src="https://github.com/user-attachments/assets/93fe546c-089a-47f4-bb14-46a3d6863128" />
-<img width="1366" height="690" alt="Painel do JP no PC" src="https://github.com/user-attachments/assets/ef6c17b1-ed6a-4161-a704-2744f9875bfc" />
-<img width="1366" height="690" alt="Painel do JP no mobile" src="https://github.com/user-attachments/assets/9d20f59d-dfd5-4a16-aeba-b5cf2655cf93" />
-<img width="1366" height="690" alt="Painel do JP no mobile" src="https://github.com/user-attachments/assets/9064f48b-7b7c-47cb-aed6-9941fec524e5" />
+<img width="1363" height="650" alt="image" src="https://github.com/user-attachments/assets/e7f99ca6-a039-422c-bb0c-981b52d8d30a" />
+<img width="1363" height="650" alt="image" src="https://github.com/user-attachments/assets/5315c338-09ea-4353-8fce-d861ad6a17a9" />
+<img width="1363" height="650" alt="image" src="https://github.com/user-attachments/assets/0c1d7bab-2633-4f77-bf3b-b5cffe6f0ac0" />
+<img width="1363" height="650" alt="image" src="https://github.com/user-attachments/assets/26386f0b-085b-4c51-bc25-3dc8c9d40566" />
 
+---
 
-## 4. Tecnologias e práticas utilizadas (Etapa 01)
+## 7. Equipe
 
-* **HTML5 Semântico**
-* **CSS3**
+| Nome Completo | Matrícula | Curso |
+| :--- | :--- | :--- |
+| *Isaque Abraão de Andrade Pessoa Vitoriano* | *579359* | *Sistemas de Informação* |
